@@ -143,7 +143,7 @@ describe('tombit', () => {
 
     const [diagnostic] = result.diagnostics
     expect(diagnostic.level).toBe('error')
-    expect(diagnostic.code).toBe('expected-bracket-end')
+    expect(diagnostic.code).toBe('syntax/expected-bracket-end')
     expect(diagnostic.range.start).toEqual({ line: 0, column: 8 })
     expect(diagnostic.range.end.line).toBeGreaterThanOrEqual(0)
     expect(diagnostic.sourceFile).toBeNull()
