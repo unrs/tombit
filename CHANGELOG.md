@@ -1,5 +1,13 @@
 # tombit
 
+## 0.1.8
+
+### Patch Changes
+
+- [#25](https://github.com/unrs/tombit/pull/25) [`93494ee`](https://github.com/unrs/tombit/commit/93494eefac2df9643d9d4e523b40ec978efa4e3c) Thanks [@renovate](https://github.com/apps/renovate)! - Bump the vendored tombi from v1.9.0 to v1.12.11.
+  
+  Diagnostic codes from tombi are now category-prefixed, for example `syntax/expected-bracket-end` instead of `expected-bracket-end`. The bundled schema store and the tombit API are unchanged.
+
 ## 0.1.7
 
 ### Patch Changes
