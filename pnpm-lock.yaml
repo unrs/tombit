@@ -196,20 +196,20 @@ importers:
         specifier: ^3.0.3
         version: 3.2.0
       '@emnapi/core':
-        specifier: 2.0.0-alpha.6
-        version: 2.0.0-alpha.6
+        specifier: 2.0.0-rc.2
+        version: 2.0.0-rc.2
       '@emnapi/runtime':
-        specifier: 2.0.0-alpha.6
-        version: 2.0.0-alpha.6
+        specifier: 2.0.0-rc.2
+        version: 2.0.0-rc.2
       '@napi-rs/cli':
         specifier: ^3.10.8
-        version: 3.13.0(@emnapi/core@2.0.0-alpha.6)(@emnapi/runtime@2.0.0-alpha.6)(emnapi@2.0.0-alpha.6)
+        version: 3.13.0(@emnapi/core@2.0.0-rc.2)(@emnapi/runtime@2.0.0-rc.2)(emnapi@2.0.0-rc.2)
       '@napi-rs/wasm-runtime':
         specifier: ^1.2.5
-        version: 1.3.1(@emnapi/core@2.0.0-alpha.6)(@emnapi/runtime@2.0.0-alpha.6)
+        version: 1.3.1(@emnapi/core@2.0.0-rc.2)(@emnapi/runtime@2.0.0-rc.2)
       emnapi:
-        specifier: 2.0.0-alpha.6
-        version: 2.0.0-alpha.6
+        specifier: 2.0.0-rc.2
+        version: 2.0.0-rc.2
       lefthook:
         specifier: ^2.2.2
         version: 2.3.3
@@ -296,20 +296,23 @@ packages:
     resolution: {integrity: sha512-5eV7ldegYWfCsRp0N0Bb0UnK2N8hTZsxb9KfidjIGPHb1Q6boPAV2IIHtytHPltB3DFlmCJ/LtYT6iesjSiaGg==}
     engines: {node: '>= 20.12.0'}
 
-  '@emnapi/core@2.0.0-alpha.6':
-    resolution: {integrity: sha512-MNVvMV7WtEJMgqaWJMvCyupK7Oi8sZctUIgPRZTsiS3cVvefk8DXPflOU3MSBddtj/rrYHygpYgpHDgwXnI3+w==}
-
   '@emnapi/core@2.0.0-beta.3':
     resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
 
-  '@emnapi/runtime@2.0.0-alpha.6':
-    resolution: {integrity: sha512-5ZR49ZsZ3cLvu5lkrVj6CMpHRgZjYz7XSlqK23GYYpyEqp749RVuIH0bEUKaGNghMh2pXRhIC3cnVrH28Y1j1Q==}
+  '@emnapi/core@2.0.0-rc.2':
+    resolution: {integrity: sha512-m0Ll8UgdJRntJQAYnNBpAkEHBn/0f545xXlexSeC2FWsbkj54PRpT05McdnbAjVkhDj1UNdh+IlxGc3eIQJSkg==}
 
   '@emnapi/runtime@2.0.0-beta.3':
     resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
 
+  '@emnapi/runtime@2.0.0-rc.2':
+    resolution: {integrity: sha512-p0atVHsdAigU5oPKLg3kZ1usjbzcsB8U1SoGihemUNC/nRGlDRrpYXXNr/qMjvOovmtUJmLbQmrr2J701AR6Pw==}
+
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@emnapi/wasi-threads@2.3.1':
+    resolution: {integrity: sha512-Id9go1noq7noT7ry051p7iHCyh7aEdLMevCIg5nHzPwdTeUzTczgohU0kvwhAoyNy2B6UPoS3ra2Xyx6wiJITw==}
 
   '@inquirer/ansi@3.0.1':
     resolution: {integrity: sha512-eaoeTfNA/fm/klDWxmIj4ceK4UzAZVi4q+lSF7sD+w6FuFoyaqptG5S/McsVVFmFFkPkaYQKwg8NdIEopfrOIw==}
@@ -1082,8 +1085,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  emnapi@2.0.0-alpha.6:
-    resolution: {integrity: sha512-+A54DE5YkbMVOa/0GDs3jhRmu2KnAFvOjEgAYuaPWdmF7A822PtB2znC23QbQ4l/qcC1ZFOrmvXVIuo9xWX2bg==}
+  emnapi@2.0.0-rc.2:
+    resolution: {integrity: sha512-HugQrekPPc8EcskrazLfiGBqOYHdI04Lw9VX5bwIvedBNZ0YBNywDLyoxlIN+U/tiLYUKvjO/ccH5TIuEB/9zw==}
     peerDependencies:
       node-addon-api: '>= 6.1.0'
     peerDependenciesMeta:
@@ -1604,29 +1607,29 @@ snapshots:
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
-  '@emnapi/core@2.0.0-alpha.6':
-    dependencies:
-      '@emnapi/wasi-threads': 2.2.0
-      tslib: 2.9.1
-
   '@emnapi/core@2.0.0-beta.3':
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
       tslib: 2.9.1
     optional: true
 
-  '@emnapi/runtime@2.0.0-alpha.6':
+  '@emnapi/core@2.0.0-rc.2':
     dependencies:
-      tslib: 2.9.1
+      '@emnapi/wasi-threads': 2.3.1
 
   '@emnapi/runtime@2.0.0-beta.3':
     dependencies:
       tslib: 2.9.1
     optional: true
 
+  '@emnapi/runtime@2.0.0-rc.2': {}
+
   '@emnapi/wasi-threads@2.2.0':
     dependencies:
       tslib: 2.9.1
+    optional: true
+
+  '@emnapi/wasi-threads@2.3.1': {}
 
   '@inquirer/ansi@3.0.1': {}
 
@@ -1741,7 +1744,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@napi-rs/cli@3.13.0(@emnapi/core@2.0.0-alpha.6)(@emnapi/runtime@2.0.0-alpha.6)(emnapi@2.0.0-alpha.6)':
+  '@napi-rs/cli@3.13.0(@emnapi/core@2.0.0-rc.2)(@emnapi/runtime@2.0.0-rc.2)(emnapi@2.0.0-rc.2)':
     dependencies:
       '@inquirer/prompts': 10.0.3
       '@napi-rs/cross-toolchain': 1.0.5
@@ -1756,9 +1759,9 @@ snapshots:
       typanion: 3.14.0
       typescript: 6.0.3
     optionalDependencies:
-      '@emnapi/core': 2.0.0-alpha.6
-      '@emnapi/runtime': 2.0.0-alpha.6
-      emnapi: 2.0.0-alpha.6
+      '@emnapi/core': 2.0.0-rc.2
+      '@emnapi/runtime': 2.0.0-rc.2
+      emnapi: 2.0.0-rc.2
     transitivePeerDependencies:
       - '@napi-rs/cross-toolchain-arm64-target-aarch64'
       - '@napi-rs/cross-toolchain-arm64-target-armv7'
@@ -1934,10 +1937,10 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@napi-rs/wasm-runtime@1.3.1(@emnapi/core@2.0.0-alpha.6)(@emnapi/runtime@2.0.0-alpha.6)':
+  '@napi-rs/wasm-runtime@1.3.1(@emnapi/core@2.0.0-rc.2)(@emnapi/runtime@2.0.0-rc.2)':
     dependencies:
-      '@emnapi/core': 2.0.0-alpha.6
-      '@emnapi/runtime': 2.0.0-alpha.6
+      '@emnapi/core': 2.0.0-rc.2
+      '@emnapi/runtime': 2.0.0-rc.2
       '@tybys/wasm-util': 0.11.3
 
   '@napi-rs/wasm-tools-android-arm-eabi@1.1.2':
@@ -2179,7 +2182,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  emnapi@2.0.0-alpha.6: {}
+  emnapi@2.0.0-rc.2: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -2395,7 +2398,8 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tslib@2.9.1: {}
+  tslib@2.9.1:
+    optional: true
 
   typanion@3.14.0: {}
 
