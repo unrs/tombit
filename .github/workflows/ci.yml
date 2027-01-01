@@ -42,8 +42,6 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           components: clippy, rustfmt
-          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
-          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -72,9 +70,6 @@ jobs:
 
       - name: Install Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
-          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -105,8 +100,6 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           target: wasm32-wasip1-threads
-          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
-          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
