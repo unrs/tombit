@@ -43,9 +43,6 @@ jobs:
 
       - name: Install Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
-          build-warnings: warn
 
       - name: Install cargo-binstall
         uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
@@ -217,8 +214,6 @@ jobs:
         with:
           target: ${{ matrix.target }}
           cache-key: ${{ matrix.target }}
-          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
-          build-warnings: warn
 
       - name: Setup Zig
         if: contains(matrix.target, 'musl') || contains(matrix.target, 'windows-gnu')
