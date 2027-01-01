@@ -39,9 +39,11 @@ jobs:
           cache: pnpm
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@4c1076c8ca0c844a9e464ff36e47574445b0b40a # 1.101.0
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           components: clippy, rustfmt
+          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
+          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -69,12 +71,10 @@ jobs:
           cache: pnpm
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@4c1076c8ca0c844a9e464ff36e47574445b0b40a # 1.101.0
-
-      - name: Cache Rust build
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          key: test-x86_64-unknown-linux-gnu
+          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
+          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -102,14 +102,11 @@ jobs:
           cache: pnpm
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@4c1076c8ca0c844a9e464ff36e47574445b0b40a # 1.101.0
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          targets: wasm32-wasip1-threads
-
-      - name: Cache Rust build
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: test-wasm32-wasip1-threads
+          target: wasm32-wasip1-threads
+          # Temporary: allow warnings; see https://github.com/tombi-toml/tombi/issues/2557
+          build-warnings: warn
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
