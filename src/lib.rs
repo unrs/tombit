@@ -12,6 +12,7 @@ use napi_derive::napi;
 use serde_json::Value;
 use tombi_config::Config;
 use tombi_lib::{ConfigInput, Options as TombiOptions};
+use tombi_schema_store::{CachedHttpClient, HttpClientOptions};
 
 /// `serde_tombi`'s serializer formats its output through a `SchemaStore`, and an
 /// unconfigured one loads the remote schemastore catalog. Rendering a merged
@@ -165,14 +166,18 @@ fn block_on<F: std::future::Future>(future: F) -> Result<F::Output> {
 /// `.tombi.toml`, `tombi.toml`, `.config/tombi.toml` and `[tool.tombi]` in
 /// `pyproject.toml` from the file's directory upward, then the user and system
 /// config, then the defaults.
-fn discover(source_path: &str) -> Result<(Config, Option<PathBuf>)> {
+async fn discover(
+    source_path: &str,
+    http_client: &CachedHttpClient,
+) -> Result<(Config, Option<PathBuf>)> {
     let search_dir = Path::new(source_path)
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .map(Path::to_path_buf)
         .or_else(|| std::env::current_dir().ok());
 
-    serde_tombi::config::load_with_path(search_dir)
+    serde_tombi::config::load_with_path(search_dir, http_client)
+        .await
         .map_err(|error| Error::from_reason(error.to_string()))
 }
 
@@ -316,7 +321,8 @@ fn config_cache_put(
 }
 
 /// The base config: the one the caller supplied, or tombi's discovery.
-fn base_config(source_path: &str, options: &Options) -> Result<(Config, Option<PathBuf>)> {
+async fn base_config(source_path: &str, options: &Options) -> Result<(Config, Option<PathBuf>)> {
+    let http_client = tombi_schema_store::http_client(HttpClientOptions::default());
     match &options.config {
         Some(Either3::A(false)) => Ok((Config::default(), None)),
         Some(Either3::A(true)) => Err(Error::from_reason(
@@ -324,17 +330,19 @@ fn base_config(source_path: &str, options: &Options) -> Result<(Config, Option<P
         )),
         Some(Either3::B(content)) => {
             let path = PathBuf::from(OFFLINE_CONFIG_PATH);
-            let config = serde_tombi::config::from_str(content, &path)
+            let config = serde_tombi::config::from_str(content, &path, &http_client)
+                .await
                 .map_err(|error| Error::from_reason(error.to_string()))?;
             Ok((config, Some(path)))
         }
         Some(Either3::C(file)) => {
             let path = PathBuf::from(&file.path);
-            let config = serde_tombi::config::from_str(&file.content, &path)
+            let config = serde_tombi::config::from_str(&file.content, &path, &http_client)
+                .await
                 .map_err(|error| Error::from_reason(error.to_string()))?;
             Ok((config, Some(path)))
         }
-        None => discover(source_path),
+        None => discover(source_path, &http_client).await,
     }
 }
 
@@ -355,7 +363,7 @@ fn config_input(config: &Config, config_path: Option<PathBuf>) -> Result<ConfigI
     })
 }
 
-fn tombi_options(source_path: &str, options: &Options) -> Result<TombiOptions> {
+async fn tombi_options(source_path: &str, options: &Options) -> Result<TombiOptions> {
     // Without an override there is nothing to merge, so hand tombi-lib the
     // config directly instead of parsing it into `Config` and re-serializing it.
     if options.override_config.is_none() {
@@ -393,7 +401,7 @@ fn tombi_options(source_path: &str, options: &Options) -> Result<TombiOptions> {
         }
     }
 
-    let (base, config_path) = base_config(source_path, options)?;
+    let (base, config_path) = base_config(source_path, options).await?;
     let config = merge_override(base, options.override_config.clone())?;
     // WASI never resolves schemas, and a native build without the schema client
     // cannot resolve a catalog — either way a caller must not be able to switch
@@ -470,13 +478,12 @@ impl Task for FormatTask {
 }
 
 fn format_impl(source: &str, source_path: &str, options: &Options) -> Result<FormatResult> {
-    let tombi_options = tombi_options(source_path, options)?;
-    let result = block_on(tombi_lib::format_async(
-        source.to_owned(),
-        source_path.to_owned(),
-        tombi_options,
-    ))?
-    .map_err(|error| Error::from_reason(error.to_string()))?;
+    let result = block_on(async {
+        let tombi_options = tombi_options(source_path, options).await?;
+        tombi_lib::format_async(source.to_owned(), source_path.to_owned(), tombi_options)
+            .await
+            .map_err(|error| Error::from_reason(error.to_string()))
+    })??;
 
     Ok(FormatResult {
         formatted: result.formatted,
@@ -525,13 +532,12 @@ impl Task for LintTask {
 }
 
 fn lint_impl(source: &str, source_path: &str, options: &Options) -> Result<LintResult> {
-    let tombi_options = tombi_options(source_path, options)?;
-    let result = block_on(tombi_lib::lint_async(
-        source.to_owned(),
-        source_path.to_owned(),
-        tombi_options,
-    ))?
-    .map_err(|error| Error::from_reason(error.to_string()))?;
+    let result = block_on(async {
+        let tombi_options = tombi_options(source_path, options).await?;
+        tombi_lib::lint_async(source.to_owned(), source_path.to_owned(), tombi_options)
+            .await
+            .map_err(|error| Error::from_reason(error.to_string()))
+    })??;
 
     Ok(LintResult {
         diagnostics: to_diagnostics(&result.diagnostics),

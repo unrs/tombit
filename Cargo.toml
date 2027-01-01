@@ -40,6 +40,7 @@ schema = ["tombi-lib/native"]
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 serde_tombi = { path = "tombi/rust/serde_tombi", default-features = false }
 tombi-lib = { path = "tombi/rust/tombi-lib", default-features = false }
+tombi-schema-store = { path = "tombi/crates/tombi-schema-store", default-features = false }
 tokio = { version = "1", features = ["rt-multi-thread"] }
 
 # WASI gets the in-memory filesystem and no HTTP client. `serde_tombi/wasm` is a
@@ -51,6 +52,7 @@ serde_tombi = { path = "tombi/rust/serde_tombi", default-features = false, featu
   "wasm",
 ] }
 tombi-lib = { path = "tombi/rust/tombi-lib", default-features = false }
+tombi-schema-store = { path = "tombi/crates/tombi-schema-store", default-features = false }
 
 [build-dependencies]
 napi-build = "2.6"
